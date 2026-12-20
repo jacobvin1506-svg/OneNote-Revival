@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneNoteRevival OAuth 2.0</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      color: #242424;
+      text-align: center;
+    }
+    .container {
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+    }
+    button {
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 5px;
+      background: #24292f;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status {
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>OneNoteRevival</h1>
+    <p>Free OAuth 2.0 for OneNote Android</p><button id="login">Continue with GitHub</button>
+
+<p id="status">Ready to authenticate.</p>
+
+  </div>  <script>
+    const CLIENT_ID = "Ov23liyWq44LzsVSbQ65";
+
+    const REDIRECT_URI =
+      "https://jacobvin1506-svg.github.io/OneNote-Revival/callback/";
+
+    document.getElementById("login").onclick = function () {
+      const url =
+        "https://github.com/login/oauth/authorize" +
+        "?client_id=" + encodeURIComponent(CLIENT_ID) +
+        "&redirect_uri=" + encodeURIComponent(REDIRECT_URI) +
+        "&scope=read:user";
+
+      window.location.href = url;
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+
+    if (error) {
+      document.getElementById("status").textContent =
+        "Authorization error: " + error;
+    } else if (code) {
+      document.getElementById("status").textContent =
+        "Authorization code received. Waiting for secure token exchange.";
+    }
+  </script></body>
+</html>
