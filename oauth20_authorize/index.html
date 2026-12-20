@@ -1,69 +1,30 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OneNoteRevival - Authorization</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f3f3;
-      color: #242424;
-      margin: 0;
-      padding: 40px 20px;
-    }
-    main {
-      max-width: 420px;
-      margin: 50px auto;
-      padding: 30px;
-      background: white;
-      border-radius: 10px;
-      text-align: center;
-    }
-    button {
-      background: #742774;
-      color: white;
-      border: 0;
-      padding: 13px 25px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    input {
-      width: 90%;
-      padding: 10px;
-      margin: 8px 0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneNoteRevival OAuth</title>
 </head>
 <body>
-<main>
-  <h1>OneNoteRevival</h1>
-  <p>Free OAuth 2.0 for OneNote Android</p>  <h3>Authorization Request</h3>
-  <p id="details">Preparing authorization...</p>  <form id="authForm">
-    <input id="username" type="text"
-      placeholder="Username" required>
-    <input id="password" type="password"
-      placeholder="Password" required>
-    <button type="submit">Continue</button>
-  </form>  <p id="status"></p>
-</main><script>
-  const params = new URLSearchParams(location.search);
+<script>
+const CLIENT_ID = "Ov23lijWq44LzsVSbQ65";
 
-  const clientId = params.get("client_id");
-  const redirectUri = params.get("redirect_uri");
-  const responseType = params.get("response_type");
-  const state = params.get("state");
+const REDIRECT_URI =
+"https://jacobvin1506-svg.github.io/OneNote-Revival/callback/";
 
-  document.getElementById("details").textContent =
-    "Client: " + (clientId || "Not specified") +
-    " | Response type: " + (responseType || "Not specified");
+const params = new URLSearchParams(location.search);
+const state = params.get("state") || crypto.randomUUID();
 
-  document.getElementById("authForm").addEventListener(
-    "submit", function(event) {
-      event.preventDefault();
+const githubURL = new URL(
+"https://github.com/login/oauth/authorize"
+);
 
-      document.getElementById("status").textContent =
-        "Authentication backend is not configured yet.";
-    }
-  );
-</script></body>
+githubURL.searchParams.set("client_id", CLIENT_ID);
+githubURL.searchParams.set("redirect_uri", REDIRECT_URI);
+githubURL.searchParams.set("scope", "read:user");
+githubURL.searchParams.set("state", state);
+
+location.replace(githubURL.toString());
+</script>
+</body>
 </html>
